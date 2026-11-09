@@ -1,5 +1,8 @@
-SET @ENTRY:=100000;
+SET @ENTRY := 100000;
+
 DELETE FROM `acore_string` WHERE `entry` BETWEEN @ENTRY+0 AND @ENTRY+9;
+DELETE FROM `acore_string_locale` WHERE `entry` BETWEEN @ENTRY+0 AND @ENTRY+9;
+
 INSERT INTO `acore_string` (`entry`, `content_default`) VALUES
 (@ENTRY+0, 'This server is running the |cff4CFF00IndividualXpRate |rmodule.'),
 (@ENTRY+1, '[XP] The Individual XP module is deactivated.'),
@@ -12,7 +15,6 @@ INSERT INTO `acore_string` (`entry`, `content_default`) VALUES
 (@ENTRY+8, '[XP] You have enabled your XP gain.'),
 (@ENTRY+9, '[XP] You have restored your XP rate to the default value of {}.');
 
-DELETE FROM `acore_string_locale` WHERE `entry` BETWEEN @ENTRY+0 AND @ENTRY+9 AND `locale` IN ('esES', 'esMX');
 INSERT INTO `acore_string_locale` (`entry`, `locale`, `content`) VALUES
 (@ENTRY+0, 'esES', 'Este servidor está ejecutando el módulo |cff4CFF00 mod-individual-xp.'),
 (@ENTRY+0, 'esMX', 'Este servidor está ejecutando el módulo |cff4CFF00 mod-individual-xp.'),
