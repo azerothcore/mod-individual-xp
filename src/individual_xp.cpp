@@ -5,6 +5,7 @@
 #include "Player.h"
 #include "Object.h"
 #include "DataMap.h"
+#include "DatabaseEnv.h"
 
 using namespace Acore::ChatCommands;
 
